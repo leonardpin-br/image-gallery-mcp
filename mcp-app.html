@@ -1,0 +1,183 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Pixabay Image Gallery</title>
+
+  <style>
+    :root {
+      color-scheme: light dark;
+      font-family: Inter, system-ui, sans-serif;
+    }
+
+    * { box-sizing: border-box; }
+
+    body {
+      margin: 0;
+      padding: 20px;
+      background: transparent;
+      color: CanvasText;
+    }
+
+    #app { max-width: 1100px; margin: auto; }
+
+    header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 12px;
+      margin-bottom: 20px;
+    }
+
+    h1 { font-size: 22px; margin: 0 0 5px; }
+
+    header p {
+      margin: 0;
+      font-size: 13px;
+      opacity: .65;
+    }
+
+    .provider {
+      font-size: 11px;
+      font-weight: 700;
+      letter-spacing: 1px;
+      padding: 7px 10px;
+      border-radius: 6px;
+      background: #4a7c37;
+      color: white;
+    }
+
+    form {
+      display: flex;
+      gap: 8px;
+      margin-bottom: 14px;
+    }
+
+    input {
+      flex: 1;
+      min-width: 0;
+      padding: 12px;
+      border: 1px solid #8886;
+      border-radius: 8px;
+      background: Canvas;
+      color: CanvasText;
+      font: inherit;
+    }
+
+    button {
+      padding: 10px 20px;
+      border: 0;
+      border-radius: 8px;
+      background: #4a7c37;
+      color: white;
+      font-weight: 600;
+      cursor: pointer;
+    }
+
+    button:disabled { opacity: .5; cursor: wait; }
+
+    #status {
+      font-size: 12px;
+      opacity: .7;
+      margin: 12px 0;
+    }
+
+    #gallery {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 14px;
+    }
+
+    .image-card {
+      min-width: 0;
+      overflow: hidden;
+      border: 1px solid #8884;
+      border-radius: 10px;
+      background: Canvas;
+    }
+
+    .image-card img {
+      display: block;
+      width: 100%;
+      aspect-ratio: 4 / 3;
+      object-fit: cover;
+      background: #8882;
+    }
+
+    .image-details { padding: 10px; }
+
+    .image-title {
+      font-size: 12px;
+      font-weight: 600;
+      margin-bottom: 7px;
+      overflow-wrap: anywhere;
+    }
+
+    .photographer {
+      display: block;
+      font-size: 11px;
+      color: inherit;
+      opacity: .7;
+      text-decoration: none;
+    }
+
+    .photographer:hover { text-decoration: underline; }
+
+    .dimensions {
+      display: block;
+      font-size: 10px;
+      opacity: .5;
+      margin-top: 5px;
+    }
+
+    footer {
+      font-size: 11px;
+      opacity: .65;
+      text-align: center;
+      margin-top: 22px;
+    }
+
+    footer a { color: inherit; }
+
+    @media (max-width: 600px) {
+      #gallery { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+      body { padding: 12px; }
+    }
+  </style>
+</head>
+
+<body>
+  <div id="app">
+    <header>
+      <div>
+        <h1>Image Gallery</h1>
+        <p>Discover photographs from Pixabay</p>
+      </div>
+      <span class="provider">PIXABAY</span>
+    </header>
+
+    <form id="search-form">
+      <input id="query" type="search" maxlength="100"
+        placeholder="Search photographs..." required />
+      <button type="submit" id="search-button">Search</button>
+    </form>
+
+    <div id="status" role="status">
+      Ask your assistant to search for images, or use the search box.
+    </div>
+
+    <main id="gallery" aria-live="polite"></main>
+
+    <footer>
+      Images provided by
+      <a href="https://pixabay.com/" target="_blank"
+        rel="noopener noreferrer">Pixabay</a>.
+      Search previews are temporary.
+    </footer>
+  </div>
+
+  <script type="module" src="/src/mcp-app.ts"></script>
+</body>
+</html>
